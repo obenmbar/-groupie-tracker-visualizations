@@ -27,12 +27,13 @@ header h1 {
 }
 
 .grid-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(clamp(8rem, 18vw, 13rem), 1fr));
-    gap: clamp(0.5rem, 1.5vw, 1rem);
-    padding: clamp(1rem, 2vw, 2rem);
-    max-width: min(100%, 100rem);
-    margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(0.5rem, 1.5vw, 1rem);
+  padding: clamp(1rem, 2vw, 2rem);
+  max-width: min(100%, 100rem);
+  margin: auto;
 }
 
 .card {
@@ -47,6 +48,7 @@ header h1 {
     aspect-ratio: 3 / 4;
     white-space: normal;
     overflow-wrap: break-word;
+    flex: 0 1 clamp(8rem, 18vw, 13rem);
 }
 
 .card:hover {
