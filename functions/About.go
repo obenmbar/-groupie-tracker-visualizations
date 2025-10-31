@@ -37,7 +37,7 @@ func About(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	all, err := GetDetails(url + "/" + ID)
+	all, err := GetDetails(url + "/" + strconv.Itoa(id))
 	if err != nil {
 		RenderError(w, "Please try later", http.StatusInternalServerError)
 		fmt.Println(err)
