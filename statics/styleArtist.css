@@ -83,11 +83,13 @@ footer {
     margin: clamp(1.5rem, 3vw, 2rem) 0;
 }
 
-.back-btn {
+
+.link-btn {
     display: inline-block;
     background-color: #e64311;
     color: white;
     padding: clamp(0.625rem, 1vw, 0.75rem) clamp(1rem, 2vw, 1.25rem);
+    margin: 1vw;
     border-radius: 0.5rem;
     text-decoration: none;
     font-weight: bold;

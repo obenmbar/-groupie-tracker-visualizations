@@ -38,6 +38,8 @@ type All struct {
 	Location Location
 	Dates    Date
 	Relation Relation
+	PrevID   int
+	NextID   int
 }
 
 type ErrorPage struct {
@@ -116,5 +118,7 @@ func GetDetails(url string) (All, error) {
 		Location: location,
 		Dates:    dates,
 		Relation: relation,
+		PrevID:   artist.ID - 1,
+		NextID:   artist.ID + 1,
 	}, nil
 }

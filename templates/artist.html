@@ -13,7 +13,14 @@
 
 <body>
     <header>
+        {{if ge .PrevID 1}}
+        <a class="link-btn" href="/artists/{{.PrevID}}">←</a>
+        {{end}}
         <h1>{{.Artist.Name}}</h1>
+
+        {{if le .NextID 52}}
+        <a class="link-btn" href="/artists/{{.NextID}}">→</a>
+        {{end}}
     </header>
 
     <main>
@@ -64,8 +71,11 @@
     </main>
 
     <footer>
-        <a href="http://localhost:8080/" class="back-btn">Back to Home</a>
+
+
+        <a href="/" class="link-btn">Back to Home</a>
     </footer>
+
 
 </body>
 
