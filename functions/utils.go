@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"strings"
 )
 
 const url = "https://groupietrackers.herokuapp.com/api/artists"
@@ -77,16 +78,37 @@ func GetDetails(url string) (All, error) {
 		return All{}, err1
 	}
 
+	for i, loc := range location.Locations {
+		realSpaces := strings.ReplaceAll(loc, "_", " ")
+		location.Locations[i] = realSpaces
+	}
+
 	var dates Date
 	err2 := FetchJson(artist.ConcertDates, &dates)
 	if err2 != nil {
 		return All{}, err2
 	}
 
+	for i, date := range dates.Dates {
+		if date[0] == '*' {
+			dates.Dates[i] = date[1:]
+		}
+	}
+
 	var relation Relation
 	err3 := FetchJson(artist.Relations, &relation)
 	if err3 != nil {
 		return All{}, err3
+	}
+
+	for place, dates := range relation.DatesLocations {
+		if !strings.Contains(place, "_") {
+			continue
+		}
+
+		realSpaces := strings.ReplaceAll(place, "_", " ")
+		delete(relation.DatesLocations, place)
+		relation.DatesLocations[realSpaces] = dates
 	}
 
 	return All{

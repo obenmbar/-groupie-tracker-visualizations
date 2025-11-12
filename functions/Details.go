@@ -9,9 +9,9 @@ import (
 	"strings"
 )
 
-// About handles the display of a detailed artist page based on the artist ID.
+// Details handles the display of a detailed artist page based on the artist ID.
 // It validates the URL, fetches the artist s full data, and renders the corresponding HTML template.
-func About(w http.ResponseWriter, r *http.Request) {
+func Details(w http.ResponseWriter, r *http.Request) {
 	ID := strings.TrimPrefix(r.URL.Path, "/artists/")
 
 	if ID == "" {
