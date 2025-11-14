@@ -2,20 +2,32 @@
 <html lang="en">
 
 <head>
+    <!-- Basic page setup & SEO/meta configuration -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Dynamic page title -->
     <title>{{.Artist.Name}} - About</title>
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Custom font -->
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+
+    <!-- Page stylesheet -->
     <link rel="stylesheet" href="/statics/styleArtist.css">
 </head>
 
 <body>
+
+    <!-- Header with navigation between artists -->
     <header>
         {{if ge .PrevID 1}}
         <a class="link-btn" href="/artists/{{.PrevID}}">←</a>
         {{end}}
+
         <h1>{{.Artist.Name}}</h1>
 
         {{if le .NextID 52}}
@@ -24,8 +36,11 @@
     </header>
 
     <main>
+
+        <!-- Artist basic information -->
         <section class="artist-info">
             <img src="{{.Artist.Image}}" alt="Artist Image" class="artist-img">
+
             <div class="artist-details">
                 <h2>Members</h2>
                 <ul>
@@ -39,6 +54,7 @@
             </div>
         </section>
 
+        <!-- Artist locations list -->
         <section>
             <h2>Locations</h2>
             <ul>
@@ -48,6 +64,7 @@
             </ul>
         </section>
 
+        <!-- Concert dates list -->
         <section>
             <h2>Dates</h2>
             <ul>
@@ -57,26 +74,26 @@
             </ul>
         </section>
 
+        <!-- Relation between locations and dates -->
         <section>
             <h2>Relations</h2>
             {{range $loc, $dates := .Relation.DatesLocations}}
             <p><strong>{{$loc}}:</strong></p>
+
             <ul>
                 {{range $dates}}
                 <li>{{.}}</li>
                 {{end}}
             </ul>
+
             {{end}}
         </section>
     </main>
 
     <footer>
-
-
+        <!-- Back to homepage -->
         <a href="/" class="link-btn">Back to Home</a>
     </footer>
 
-
 </body>
-
 </html>
