@@ -2,27 +2,40 @@
 <html lang="en">
 
 <head>
+    <!-- Basic page metadata -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Page title -->
     <title>Groupie Tracker</title>
+
+    <!-- Google Fonts for styling -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+
+    <!-- Main stylesheet -->
     <link rel="stylesheet" href="/statics/style.css">
 </head>
 
 <body>
+
+    <!-- Header section with logo + title -->
     <header>
         <img src="https://iili.io/KNjXxsf.md.png" alt="logo">
         <h1>Groupie-Tracker</h1>
     </header>
 
+    <!-- Grid of artists -->
     <div class="grid-container">
         {{range . }}
         <div class="card">
+            <!-- Link to artist detailed page -->
             <a href="/artists/{{.ID}}">
                 <img src="{{.Image}}" alt="{{.Name}}">
             </a>
+
+            <!-- Artist name -->
             <h2>{{.Name}}</h2>
         </div>
         {{end}}
